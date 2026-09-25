@@ -30,6 +30,12 @@ Choose a formation first. The face order is ignored when formation is set to **N
 
 Select recruits holding bows or the crew of a supported siege engine. Siege engines also need an integration that listens for fire-zone orders.
 
+For Siegeworks, the machine needs a commanded Siege Engineer and a reachable trajectory. Keep at least one recruit selected with the machine when drawing the zone. See [Controlling Siegeworks from the RTS Map](Siegeworks-RTS-Control).
+
+## A Siegeworks machine is visible but its actions are disabled
+
+Siegeworks shows machines within 512 blocks, but accepts machine actions only within 200 blocks of the player. This limit is separate from `commandRadiusBlocks`.
+
 ## Enemy health is missing
 
 Health for foreign recruits is hidden by default. Set `strangerHealthVisible=true` in the server config to show it.

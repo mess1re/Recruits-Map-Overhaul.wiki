@@ -7,6 +7,7 @@
 - [Siege Engines](Siegeworks-Siege-Engines)
 - [Ammunition and Loading](Siegeworks-Ammunition-and-Loading)
 - [Construction and Maintenance](Siegeworks-Construction-and-Maintenance)
+- [RTS Control](Siegeworks-RTS-Control)
 - [Troubleshooting](Siegeworks-Troubleshooting)
 
 ## Axiomata
@@ -20,4 +21,5 @@
 - [Overview](Recruits-RTS-Command)
 - [Controls](Recruits-RTS-Command-Controls)
 - [Orders](Recruits-RTS-Command-Orders)
+- [Siegeworks](Siegeworks-RTS-Control)
 - [Developer API](Recruits-RTS-Command-Developer-API)

@@ -38,7 +38,7 @@ Only your own recruits and objects can be selected. Right-click another squad or
 | Right-click terrain | Move the selection |
 | `Shift` + right-click terrain | Add a waypoint |
 | Right-click another squad or object | Open its action menu |
-| `H` | Halt selected recruits and supported objects |
+| `H` | Halt selected recruits and supported objects when at least one recruit is selected |
 | `Q` / `E` | Previous or next formation |
 | `T` | Toggle tight formation spacing |
 | `G` | Toggle hold formation |
@@ -54,8 +54,8 @@ Only your own recruits and objects can be selected. Right-click another squad or
 | Right-click an existing zone | Select its assigned units |
 | Right-drag an existing zone | Move it |
 | `Alt` + left-click a zone | Stop fire for that zone's units |
-| `K` | Stop strategic fire for the current selection |
+| `K` | Stop strategic fire when at least one recruit is selected |
 
 ## Command bar
 
-The buttons at the bottom of the map control formation, fire zones, halt, cease fire, fire at will, facing, individual pick, aggression and shields. Hover a button to see its current action.
+The buttons at the bottom of the map control formation, fire zones, halt, cease fire, fire at will, facing, individual pick, aggression and shields. The halt and cease-fire buttons also work when only map objects are selected. Hover a button to see its current action.

@@ -9,7 +9,7 @@ When Villager Recruits is installed, its command screen gains a **Siege Commands
 ### Crew and movement
 
 - **Man it** assigns a siege engineer to the controls and fills available pushing, draft or interior positions from the selected groups.
-- **Leave engine** removes selected engineers and pushers from their assigned machine.
+- **Leave engine** removes selected operators, pushers, passengers and draft riders from their assigned machine.
 - **Return** sends selected recruits back to their assigned machine.
 - Siege Tower commands can board, unload, return and force the bridge down, up or automatic.
 - Mantlet commands raise or lower the shutter.
@@ -22,11 +22,11 @@ When Villager Recruits is installed, its command screen gains a **Siege Commands
 | **Stop attack** | Hold fire and keep the current load |
 | **Fire at will** | Automatically engage visible hostile targets |
 | **Ammo: Auto** | Use the first compatible ammunition available |
-| **Standard** | Use solid shot or stone ammunition |
-| **Explosive** | Use explosive ammunition |
-| **Incendiary** | Use incendiary ammunition |
+| **Standard** | Use stone in a Mangonel or Trebuchet, or normal Singijeons in a Hwacha |
+| **Explosive** | Use Explosive Singijeons in a Hwacha |
+| **Incendiary** | Use Incendiary Projectiles in a Mangonel or Trebuchet |
 
-An engineer checks its inventory first, then its assigned supply container. The container must remain loaded and within 16 blocks of the machine.
+An engineer checks its inventory first, then its assigned supply container. The container must remain loaded and within 48 blocks of the machine.
 
 ### Construction and maintenance
 
@@ -36,6 +36,8 @@ An engineer checks its inventory first, then its assigned supply container. The 
 
 One blueprint assigns one engineer and starts construction. Materials are taken from the engineer first, then from the assigned supply container.
 
+To assign a supply container, select the engineers, aim at a chest or another inventory and choose **Set supplies**. The same container supplies construction, repairs and automated loading while it remains within 48 blocks of the work.
+
 **Repair**, **Dismantle** and **Cancel work** use the same material, refund and empty-machine rules as manual maintenance.
 
 ### Siege ladders
@@ -44,16 +46,4 @@ Recruits use deployed ladders when their target is above or below them. Traffic 
 
 ## Recruits RTS Command
 
-With Recruits RTS Command installed, nearby siege machines appear on the map. Owned machines show durability, crew, state and available actions.
-
-From the map you can:
-
-- assign or recall crews;
-- issue move, queued-move and halt orders to movable machines;
-- repair, dismantle or cancel work;
-- control Siege Tower passengers and bridge policy;
-- raise or lower a Mantlet shutter;
-- set fire policy and ammunition mode;
-- pick up or place carried Siege Ladders.
-
-RTS area-fire orders are forwarded to the selected siege crews and support both circular and rectangular zones. See [RTS Controls](Recruits-RTS-Command-Controls) and [RTS Orders](Recruits-RTS-Command-Orders).
+Recruits RTS Command adds machine markers, routes, crew actions and artillery zones to the tactical map. See [Controlling Siegeworks from the RTS Map](Siegeworks-RTS-Control) for the complete controls and per-machine support.

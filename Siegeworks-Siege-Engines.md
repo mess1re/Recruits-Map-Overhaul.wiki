@@ -89,4 +89,4 @@ Iron nuggets may be inserted in batches until the capacity is reached. Use the r
 - Living entities can walk on it; steep climbs limit upward speed and suppress fall damage while supported
 - Damage can knock a deployed ladder away from the wall
 
-[Recruits Integrations](Siegeworks-Villager-Recruits-Compatibility) covers automated crews, tower passengers and ladder use.
+[Recruits Integrations](Siegeworks-Villager-Recruits-Compatibility) covers automated crews, tower passengers and ladder use. [RTS Control](Siegeworks-RTS-Control) lists the map actions available for every machine.

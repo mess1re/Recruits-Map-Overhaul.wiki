@@ -50,4 +50,4 @@ The machine's `damageConfig` controls what can hurt it. By default, axes, vindic
 
 ## Recruits or RTS controls are missing
 
-Recruits integration is only included in the Forge build. Villager Recruits adds crews and siege commands; Recruits RTS Command adds map controls and fire zones.
+Recruits integration is only included in the Forge build. Villager Recruits adds crews and siege commands; Recruits RTS Command adds map controls and fire zones. See [RTS Control](Siegeworks-RTS-Control) for its separate range and crew requirements.

@@ -24,6 +24,7 @@ Requires Axiomata, Architectury API and GeckoLib. Use JEI or another recipe view
 - [Ammunition and Loading](Siegeworks-Ammunition-and-Loading)
 - [Construction and Maintenance](Siegeworks-Construction-and-Maintenance)
 - [Recruits Integrations](Siegeworks-Villager-Recruits-Compatibility)
+- [RTS Control](Siegeworks-RTS-Control)
 - [Server Configuration](Siegeworks-Server-Configuration)
 - [Projectile Physics](Siegeworks-Projectile-Physics)
 - [Data Pack Reference](Siegeworks-Data-Pack-Reference)

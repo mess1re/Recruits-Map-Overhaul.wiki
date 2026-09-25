@@ -15,6 +15,7 @@ Press `F1` on the map to show the control list.
 
 - [Controls](Recruits-RTS-Command-Controls)
 - [Orders](Recruits-RTS-Command-Orders)
+- [Controlling Siegeworks](Siegeworks-RTS-Control)
 - [Server Configuration](Recruits-RTS-Command-Configuration)
 - [Developer API](Recruits-RTS-Command-Developer-API)
 - [Troubleshooting](Recruits-RTS-Command-Troubleshooting)

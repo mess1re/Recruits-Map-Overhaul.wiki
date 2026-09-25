@@ -32,19 +32,19 @@ The command bar can change the selected recruits' aggression, ranged-fire permis
 | Ranged fire | Fire at will, Hold fire |
 | Shields | Raised, Lowered |
 
-`H` cancels the active route and halts the selection.
+`H` cancels the active route and halts the selection when it includes a recruit. For an object-only selection, use **Halt** on the command bar.
 
 ## Strategic fire
 
 Select bow users or the crew of a supported siege engine, enable the fire-zone tool with `F`, then right-drag a zone. Bow users receive points inside the selected shape. Nomads advance toward its center. Integrated siege engines receive the whole zone.
 
-Right-drag a zone to move it. Right-click it to select its assigned units. Use `K` or `Alt` + left-click the zone to stop fire.
+Right-drag a zone to move it. Right-click it to select its assigned units. Use **Cease fire** on the command bar or `Alt` + left-click the zone to stop fire. `K` is the shortcut when at least one recruit is selected.
 
 ## Map objects
 
 Other mods can place controllable objects on the map. Left-click an owned object to select it; right-click it to open the actions supplied by that mod. Objects may support movement, queued movement, halt, crew orders or actions that require a target point.
 
-Siegeworks uses this system for siege engines, crews, artillery zones and carried ladders.
+Siegeworks uses this system for siege engines, crews, artillery zones and carried ladders. Its machine-specific actions and range rules are listed in [Controlling Siegeworks from the RTS Map](Siegeworks-RTS-Control).
 
 ## Map visibility
 
