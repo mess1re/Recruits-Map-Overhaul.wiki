@@ -1,57 +1,72 @@
 # Ammunition and Loading
 
-## Manual loading rules
+## Timed loading
 
-Right-click the engine with the item requested by the action-bar message. A stage completes only if:
+Right-click with the requested item. A stage completes only while:
 
-- the same player remains alive;
-- the player stays within nine blocks;
-- the engine remains on the same stage;
-- the same required item remains in the selected hand at completion.
+- the same player remains alive and within nine blocks;
+- the machine remains on the same loading stage;
+- the required item stays in the same hand.
 
-Moving away cancels only the active timed action. Previously completed stages remain loaded. Consumable items are removed when their stage completes. Ramrods and flint and steel are not consumed, but lose one durability.
+Leaving range or changing the held item cancels only the current timed action. Completed stages remain loaded. Consumables are removed as they are inserted; ramrods and flint and steel lose one durability when their stage completes.
 
-Only one player can work on an engine at a time. Right-clicking during an active stage displays its progress or reports that another player is working.
+Only one loader can perform a timed stage at once. Supported artillery can also be loaded from its operator seat.
 
-The operator can continue loading supported artillery while mounted by right-clicking with the item required for the current stage.
+## Loading sequences
 
-## Ammunition
+| Machine | Sequence |
+| --- | --- |
+| Serpentine | 7 Black Powder -> Ramrod -> Cannon Ball or up to 16 iron nuggets -> Ramrod -> Flint and Steel |
+| Culverin | 5 Black Powder -> Ramrod -> Cannon Ball or up to 12 iron nuggets -> Ramrod -> Flint and Steel |
+| Mons Meg | 20 Black Powder -> Ramrod -> Giant Cannon Ball or up to 24 iron nuggets -> Ramrod -> Flint and Steel |
+| Tower Crossbow | Tower Crossbow Bolt -> winding |
+| Arcballista | Short Tower Crossbow Bolt -> winding |
+| Mangonel | stone, Incendiary Projectile, Stone Grapeshot or saddle/living payload -> winding |
+| Trebuchet | stone, Incendiary Projectile or Stone Grapeshot -> winding |
+| Hwacha | 1-70 Singijeons or Explosive Singijeons -> Flint and Steel |
+
+## Ammunition effects
 
 | Ammunition | Used by | Effect |
 | --- | --- | --- |
-| Ballista bolt | Ballista | Heavy kinetic bolt with high entity damage and penetration |
-| Short ballista bolt | Arcballista | Faster, lighter kinetic bolt |
-| Cannon ball | Cannon, ribauldequin projectile | Kinetic penetration, block damage and impact shock |
-| Giant cannon ball | Mons Meg | Very heavy penetrator with a large terminal impact |
-| Keg of gunpowder | Cannon | Impact explosion and 56 shrapnel fragments |
-| Barrel of gunpowder | Mons Meg | Large impact explosion and 112 shrapnel fragments |
-| Incendiary projectile | Mangonel, trebuchet | Spreads fire at impact |
-| Singijeon | Hwacha | Rocket-assisted direct projectile; embeds in blocks after impact |
-| Explosive singijeon | Hwacha | Direct hit followed by a small blast, fire and impact effects |
-| 9 rotten flesh | Trebuchet | Creates a poison cloud |
-| Supported stone block | Mangonel, trebuchet | Breaks and damages blocks |
+| Cannon Ball | Serpentine, Culverin | Kinetic penetration, block damage and impact shock |
+| Giant Cannon Ball | Mons Meg | Highest mass, penetration and shock radius; heavy terminal blast |
+| Iron nuggets | All three guns | Variable-size short-range pellet volley |
+| Tower Crossbow Bolt | Tower Crossbow | Heavy kinetic bolt with high penetration |
+| Short Tower Crossbow Bolt | Arcballista | Faster, lighter bolt |
+| Supported stone block | Mangonel, Trebuchet | Uses the loaded block as the projectile texture and damages terrain |
+| Stone Grapeshot | Mangonel, Trebuchet | 48-64 stone pellets in a wide volley |
+| Incendiary Projectile | Mangonel, Trebuchet | Spreads fire at impact |
+| Singijeon | Hwacha | Rocket-assisted direct projectile |
+| Explosive Singijeon | Hwacha | Direct hit followed by a small blast and fire |
 
 Supported stone blocks are stone, cobblestone, mossy cobblestone, deepslate, cobbled deepslate, blackstone, andesite, diorite, granite, tuff, calcite and dripstone block.
 
-## Ammunition recipes
-
-| Output | Ingredients |
-| --- | --- |
-| 2 short ballista bolts | Iron nugget, stick, feather in a vertical shaped recipe |
-| 1 ballista bolt | Iron ingot, Siegeworks beam, feather in a vertical shaped recipe |
-| 4 singijeons | Paper, stick, iron nugget and gunpowder |
-| 4 explosive singijeons | 4 singijeons and Siegeworks black powder |
-
 ## Fire arrows
 
-Fire arrows work as bow ammunition. They launch at 70% of normal arrow velocity. If the shooter carries flint and steel anywhere in the inventory, the fired arrow is ignited for 20 seconds.
+Fire Arrows work as bow ammunition and launch at 70% of normal arrow velocity. If the shooter carries flint and steel anywhere in the inventory, the arrow burns for 20 seconds.
 
 ## Shot power
 
-Ballistae, mangonels and trebuchets store a power value from `0.2` to `1.1`. The launch velocity is:
+Tower Crossbow, Arcballista, Mangonel and Trebuchet store a power value from `0.2` to `1.1`.
 
 ```text
 velocity in blocks/tick = projectileSpeed / 20 * shotPower
 ```
 
-Higher power increases range and the speed-dependent parts of penetration, entity damage, shock and explosion strength.
+Higher power changes range and the speed-dependent parts of penetration, entity damage, shock and explosion strength.
+
+## Crafting outputs
+
+| Output | Recipe summary |
+| --- | --- |
+| 4 Black Powder | 1 gunpowder + 2 charcoal |
+| 1 Cannon Ball | 4 iron ingots in a 2x2 square |
+| 1 Giant Cannon Ball | 9 iron ingots |
+| 1 Stone Grapeshot | Cobblestone surrounded on four sides by rope |
+| 2 Short Tower Crossbow Bolts | Iron nugget, stick, feather vertically |
+| 1 Tower Crossbow Bolt | Iron ingot, stick, feather vertically |
+| 4 Singijeons | Paper, stick, iron nugget and gunpowder |
+| 4 Explosive Singijeons | 4 Singijeons and 1 Black Powder |
+
+Use a recipe viewer for the remaining component and ammunition recipes.

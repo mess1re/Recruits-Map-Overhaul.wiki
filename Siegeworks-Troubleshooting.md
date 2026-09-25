@@ -2,44 +2,52 @@
 
 ## Construction will not start
 
-- Use a blueprint in the off hand and a construction hammer in the main hand.
-- Aim at a block, not empty space.
-- Ground construction needs a sturdy top face on the targeted support block and support under at least 40% of the finished engine's footprint.
-- Clear the finished engine's actual bounds.
-- Move entities and other unfinished machines out of those bounds.
+- Hold the blueprint in the off hand and a construction hammer in the main hand.
+- Aim at a block rather than empty space.
+- Use a support block with a sturdy top face.
+- Support at least 40% of the finished machine's footprint.
+- Clear entities, blocks and other unfinished machines from its actual bounds.
 
-## Construction says to strike the highlighted part
+## A hammer hit is rejected
 
-Right-click the current highlighted machine section. Hits on another section are rejected.
+Right-click the highlighted model section. A hit on another section does not advance construction.
 
 ## Loading stops
 
-Stay within nine blocks and keep the required item in the same hand until the timed stage ends. Death, changing the engine stage or moving too far cancels the current action.
+Remain within nine blocks and keep the required item in the same hand. Death, moving away, changing the item or changing the machine's stage cancels only the active timed action.
 
-## An engine will not move
+## A machine will not move
 
-- Ballista, trebuchet and siege ladder are stationary by default.
-- Check that `playerSpeed` or `horseSpeed` and the corresponding turn rate are above zero in `siegeworks-server.toml`.
-- A horse must be saddled and attached with a lead.
-- A braced mantlet cannot be moved.
-- An engine being dismantled cannot be operated.
+- Tower Crossbow, Trebuchet and Siege Ladder are stationary.
+- Check `playerSpeed`, `horseSpeed` and the corresponding turn settings.
+- Draft horses must be saddled, leashed and attached at the hitch.
+- A Siege Tower needs at least two active crew by default.
+- A machine under dismantling cannot move.
 
 ## A weapon will not fire
 
-- Complete every loading stage in order.
-- Wait for both winding and cooldown to finish.
-- Ballista and arcballista fire with `Space` while mounted.
-- Cannon, Mons Meg and ribauldequin fire when the flint-and-steel priming stage completes.
-- Mangonel and trebuchet fire with empty-hand right-click after winding.
+- Complete every loading stage and wait for winding and recovery.
+- Tower Crossbow, Arcballista and an operated Mangonel fire with `Space`.
+- Serpentine, Culverin and Mons Meg fire when flint-and-steel priming completes.
+- Trebuchet and an unmounted Mangonel fire with empty-hand right-click.
+- Hwacha needs at least one loaded rocket before it accepts flint and steel.
 
-## The siege tower bridge will not operate
+## Mantlet controls do not work
 
-Only an interior passenger on the third floor can open, close or change the bridge preset. Use `Space` to climb floors. Exit onto the bridge is performed from the second floor after the bridge is open.
+Take its rear operator position first. Hold `Space` to raise the shutter, hold `Shift` to lower it and double-tap `Shift` to dismount.
 
-## An engine ignores damage
+## The Siege Tower bridge will not operate
 
-This is expected for sources not allowed by its `damageConfig`. Built-in definitions accept vanilla axes, vindicators and explosions. Use a data pack to change the accepted sources.
+Stand on the third floor and use an empty hand on the tower. Normal use toggles the bridge; sneak-use cycles the angle preset. The bridge may stop early when it finds a valid supporting surface.
+
+## A machine ignores damage
+
+This is expected for sources denied by its `damageConfig`. Built-in profiles accept vanilla axes, vindicators, explosions and selected Siegeworks projectiles. See [Data Pack Reference](Siegeworks-Data-Pack-Reference#engine-definitions).
 
 ## Config changes affect the wrong world
 
-`siegeworks-server.toml` is stored in each world's `serverconfig` directory. Edit the file for the active world, preferably while the server is stopped, then restart it.
+`siegeworks-server.toml` is stored in each world's `serverconfig` directory. Edit the file for the active world while the server is stopped, then restart it.
+
+## Recruits or RTS controls are missing
+
+These integrations are available only in the 1.20.1 Forge build. Villager Recruits supplies crews and the command-screen category; Recruits RTS Command supplies map objects, contextual actions and area-fire zones.

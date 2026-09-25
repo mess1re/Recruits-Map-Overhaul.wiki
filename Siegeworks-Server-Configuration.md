@@ -6,92 +6,89 @@ The per-world config is:
 world/serverconfig/siegeworks-server.toml
 ```
 
-All durations are ticks. Minecraft runs at 20 ticks per second.
+Durations are ticks; 20 ticks equal one second. Stop the server before editing the file, then restart it.
 
-## Per-engine movement
+## Movement
 
-Each engine has an `[engines.<id>.movement]` section.
+Every `[engines.<id>.movement]` section contains:
 
 | Key | Meaning | Range |
-| --- | --- | --- |
-| `playerSpeed` | Maximum forward speed under player control | 0 to 10 |
-| `horseSpeed` | Maximum forward speed while horse-drawn | 0 to 10 |
-| `playerAcceleration` | Speed gained per tick under player control | 0 to 10 |
-| `horseAcceleration` | Speed gained per tick while horse-drawn | 0 to 10 |
-| `deceleration` | Speed lost per tick after throttle is released | 0 to 10 |
-| `reverseSpeedMultiplier` | Reverse maximum as a fraction of forward speed | 0 to 1 |
-| `playerTurnDegreesPerTick` | Player-driven steering rate | 0 to 180 |
-| `horseTurnDegreesPerTick` | Horse-drawn steering rate | 0 to 180 |
+| --- | --- | ---: |
+| `playerSpeed` | Maximum forward speed under direct control | 0-10 |
+| `horseSpeed` | Maximum forward speed while horse-drawn | 0-10 |
+| `playerAcceleration` | Direct-control acceleration per tick | 0-10 |
+| `horseAcceleration` | Horse-drawn acceleration per tick | 0-10 |
+| `playerDeceleration` | Direct-control braking per tick | 0-10 |
+| `horseDeceleration` | Horse-drawn braking per tick | 0-10 |
+| `reverseSpeedMultiplier` | Reverse maximum as a fraction of forward speed | 0-1 |
+| `playerTurnDegreesPerTick` | Direct-control steering rate | 0-180 |
+| `horseTurnDegreesPerTick` | Horse-drawn steering rate | 0-180 |
 
-Speed and turn values are independent for every engine. A value of zero makes that mode stationary.
+`[movement].geometryTerrainCollision` defaults to `true`. It uses authored model geometry when moving large machines past terrain; disabling it falls back to bounding-box movement.
 
-## Default movement and recovery values
+## Default speed and recovery
 
-`recoveryTicks` is stored under `[engines.<id>.operation]`. It controls the delay after firing or activation before loading can start again. Ribauldequin, mangonel, trebuchet and battering ram enforce a small minimum so their fixed animation event can occur.
+`recoveryTicks` is stored under `[engines.<id>.operation]`. Loading cannot begin during recovery.
 
-| Engine ID | Player speed | Horse speed | Player turn | Horse turn | Recovery |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `cannon` | 0.06 | 0.28 | 0.95 | 0.57 | 90 |
-| `mons_meg` | 0.025 | 0.18 | 0.27 | 0.17 | 600 |
-| `ribauldequin` | 0.05 | 0.24 | 0.60 | 0.38 | 90 |
-| `ballista` | 0 | 0 | 0 | 0 | 95 |
-| `arcballista` | 0.08 | 0.22 | 1.40 | 0.85 | 48 |
-| `mangonel` | 0.07 | 0.28 | 0.48 | 0.31 | 10 |
-| `trebuchet` | 0 | 0 | 0 | 0 | 60 |
-| `battering_ram` | 0.03 | 0.22 | 0.32 | 0.20 | 50 |
-| `mantlet` | 0.075 | 0.28 | 0.70 | 0.47 | 0 |
-| `siege_tower` | 0.018 | 0.12 | 0.15 | 0.11 | 0 |
-| `siege_ladder` | 0 | 0 | 0 | 0 | 0 |
-| `hwacha` | 0.055 | 0 | 0.72 | 0 | 100 |
+| Engine ID | Player speed | Horse speed | Recovery |
+| --- | ---: | ---: | ---: |
+| `serpentine` | 0.045 | 0.19 | 105 |
+| `culverin` | 0.065 | 0.23 | 75 |
+| `mons_meg` | 0.018 | 0.11 | 600 |
+| `tower_crossbow` | 0 | 0 | 95 |
+| `arcballista` | 0.075 | 0.21 | 48 |
+| `mangonel` | 0.055 | 0.17 | 10 |
+| `trebuchet` | 0 | 0 | 60 |
+| `battering_ram` | 0.03 | 0.09 | 80 |
+| `mantlet` | 0.085 | 0.21 | 0 |
+| `siege_tower` | 0.022 | 0.12 | 0 |
+| `siege_ladder` | 0 | 0 | 0 |
+| `hwacha` | 0.055 | 0.19 | 100 |
 
-Turn values are degrees per tick. Reverse speed defaults to `0.55` for every engine.
+Battering Ram recovery has a minimum of 80 ticks. Serpentine and Culverin use a 60-tick minimum, Mangonel 4 and Trebuchet 16 so fixed animation events can complete.
 
-## Loading-stage keys
+## Loading durations
 
-Stage settings are under `[engines.<id>.operation.loading]`.
+Settings are under `[engines.<id>.operation.loading]`.
 
-| Engine | Keys and defaults |
+| Engine | Defaults |
 | --- | --- |
-| Cannon | `powderTicks=105`, `ramChargeTicks=75`, `ammunitionTicks=75`, `ramProjectileTicks=65`, `primingTicks=30` |
+| Serpentine | `powderTicks=115`, `ramChargeTicks=82`, `ammunitionTicks=80`, `ramProjectileTicks=70`, `primingTicks=30` |
+| Culverin | `powderTicks=90`, `ramChargeTicks=65`, `ammunitionTicks=65`, `ramProjectileTicks=55`, `primingTicks=25` |
 | Mons Meg | `powderTicks=190`, `ramChargeTicks=145`, `ammunitionTicks=160`, `ramProjectileTicks=130`, `primingTicks=50` |
-| Ribauldequin | `powderTicks=150`, `ramChargeTicks=120`, `ammunitionTicks=120`, `ramProjectileTicks=105`, `primingTicks=35` |
-| Ballista | `boltTicks=115`, `windingTicks=100` |
+| Tower Crossbow | `boltTicks=115`, `windingTicks=100` |
 | Arcballista | `boltTicks=72`, `windingTicks=60` |
 | Mangonel | `stoneTicks=95`, `fireProjectileTicks=105`, `windingTicks=170` |
-| Trebuchet | `stoneTicks=150`, `fireProjectileTicks=165`, `rottenFleshTicks=180`, `windingTicks=320` |
-| Hwacha | `rocketTicks=10` per inserted singijeon, `primingTicks=24` |
+| Trebuchet | `stoneTicks=150`, `fireProjectileTicks=165`, `windingTicks=320` |
+| Hwacha | `rocketTicks=10`, `primingTicks=24` |
 
-Stage durations control manual interaction time. Winding durations also scale the matching reload animation.
+`rocketTicks` is the interval between inserted rockets. Winding durations also scale their reload animations.
 
-## Siege tower crew
+## Siege Tower crew
 
-Tower crew settings are under `[engines.siege_tower.crew]`.
+Settings are under `[engines.siege_tower.crew]`.
 
-| Key | Meaning | Default |
-| --- | --- | ---: |
-| `minimumCrew` | Active crew required before the tower can move; the driver counts | 2 |
-| `fullSpeedCrew` | Active crew required to reach configured player speed | 7 |
-| `minimumCrewSpeedMultiplier` | Speed multiplier at the minimum crew size | 0.30 |
+| Key | Default | Meaning |
+| --- | ---: | --- |
+| `minimumCrew` | 2 | Active crew required before movement starts; the driver counts |
+| `fullSpeedCrew` | 6 | Active crew required for full configured player speed |
+| `minimumCrewSpeedMultiplier` | 0.30 | Speed fraction at minimum crew |
 
-The tower has one driver and six rear pushing positions. Movement and steering scale linearly from `minimumCrewSpeedMultiplier` to full speed as active crew increases from `minimumCrew` to `fullSpeedCrew`.
+The tower has one driver and five pushing positions. Speed scales linearly between minimum and full crew.
 
 ## Deployment limits
 
-Per-team limits are stored under `[rules.deploymentLimits]`. Every engine ID, including `hwacha`, defaults to `0`, which means unlimited. Players without a scoreboard team are counted individually.
+`[rules.deploymentLimits]` contains one entry for every machine ID in the speed table. Limits apply per scoreboard team; players without a team are counted separately. `0` means unlimited.
 
-## Physical block debris
+## Block debris
 
-Impact and explosion debris settings are under `[performance.blockDebris]`.
+| Key | Default | Range |
+| --- | ---: | ---: |
+| `[performance.blockDebris].enableFlyingBlockDebris` | `true` | boolean |
+| `[performance.blockDebris].maxFlyingBlockDebrisPerTick` | 32 | 0-512 |
 
-| Key | Meaning | Default | Range |
-| --- | --- | ---: | ---: |
-| `enableFlyingBlockDebris` | Create flying block entities when impacts or explosions destroy blocks | `true` | `true` / `false` |
-| `maxFlyingBlockDebrisPerTick` | Maximum flying block entities created per world tick across simultaneous impacts | `32` | 0 to 512 |
+Disabling debris does not change trajectories, penetration, damage or block destruction.
 
-Set `enableFlyingBlockDebris=false` or `maxFlyingBlockDebrisPerTick=0` to disable physical debris. This does not change projectile trajectories, penetration, damage or block destruction.
+## Recruits integration
 
-## Villager Recruits integration
-
-`[integrations.recruits].maxFireZoneRadius` limits artillery zones drawn on the Recruits world map. The default is `64`; the valid range is 1 to 256 blocks.
-
-The client-side map marker setting is stored in `config/siegeworks-client.toml` as `[recruitsMap].showTroops`. It can also be toggled in the Recruits map settings panel.
+`[integrations.recruits].maxFireZoneRadius` defaults to `64` and accepts `1-256`. It applies only when the optional 1.20.1 Recruits integration is active.

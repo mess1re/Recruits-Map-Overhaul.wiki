@@ -1,113 +1,92 @@
 # Siege Engines
 
-## Artillery
+## Black-powder guns
 
-### Cannon
+All three guns load in this order: black powder, ramrod, solid shot or iron-nugget scattershot, ramrod, flint and steel. Priming fires immediately.
 
-- Durability: 50
-- Movable by player or horse
-- Load: 6 black powder, ramrod, cannon ball or keg of gunpowder, ramrod, flint and steel
-- Cannon ball: kinetic penetration and impact shock
-- Keg: impact-fused explosive with shrapnel
-- Firing occurs when the priming stage completes
+| Machine | Durability | Mobility | Powder | Solid shot | Scattershot capacity |
+| --- | ---: | --- | ---: | --- | ---: |
+| Serpentine | 85 | Player or one horse | 7 | Cannon Ball | 16 iron nuggets |
+| Culverin | 70 | Player or one horse | 5 | Cannon Ball | 12 iron nuggets |
+| Mons Meg | 150 | Player or up to two horses | 20 | Giant Cannon Ball | 24 iron nuggets |
 
-### Mons Meg
+Iron nuggets may be inserted in batches until the capacity is reached. Use the ramrod when the desired amount is loaded.
 
-- Durability: 120
-- Very heavy, slow movable cannon
-- Load: 20 black powder, ramrod, giant cannon ball or barrel of gunpowder, ramrod, flint and steel
-- Giant ball: highest mass, penetration and shock radius
-- Barrel: large impact-fused shrapnel explosive
-- Firing occurs when the priming stage completes
+## Mechanical artillery
 
-### Ribauldequin
+### Tower Crossbow
 
-- Durability: 60
-- Movable by player or horse
-- Load: 10 black powder, ramrod, 5 iron nuggets, ramrod, flint and steel
-- Fires five cannon projectiles in a short spread volley
-
-### Hwacha
-
-- Durability: 80
-- Player-movable rocket battery; horses cannot pull it
-- Holds up to 70 singijeons in any mixture of standard and explosive ammunition
-- Load any number up to capacity, then use flint and steel to start the sequential volley
-- Empty-hand sneak-right-click removes the last loaded singijeon
-- Aims from 15 degrees below horizontal to 32.5 degrees above it
-- An unattended launcher settles back into its parked angle
-- Siege engineers distribute successive shots across the commanded target area
-
-### Ballista
-
-- Durability: 70
+- Durability: 90
 - Stationary
-- Load one ballista bolt, wait for winding, mount, aim and press `Space`
-- Independent horizontal aim and pitch from -30 to +25 degrees
-- High damage and penetration
+- Loads one Tower Crossbow Bolt, then winds
+- Independent horizontal aim; pitch from -25 to +12 degrees
+- Fires with `Space` while operated
 
 ### Arcballista
 
-- Durability: 54
-- Fastest-turning movable artillery
-- Load one short ballista bolt, wait for winding, mount, aim and press `Space`
-- Pitch is limited to -16 through +16 degrees; horizontal aim follows the chassis
-- Faster loading and lower damage than the full ballista
+- Durability: 65
+- Player- and horse-movable
+- Loads one Short Tower Crossbow Bolt, then winds
+- Operated pitch from -35 to +25 degrees; yaw follows the chassis
+- Fires with `Space` while operated
 
 ### Mangonel
 
-- Durability: 60
-- Movable by player or horse
-- Loads one supported stone block or one incendiary projectile
-- Wait for winding, optionally set shot power, then empty-hand right-click to fire
-- Stone damages blocks; incendiary ammunition spreads fire
+- Durability: 80
+- Player- and horse-movable
+- Loads a supported stone block, Incendiary Projectile or Stone Grapeshot, then winds
+- Can load a living payload by using a saddle; another operator fires it
+- Fires forward from the chassis with empty-hand right-click or `Space` while operated
 
 ### Trebuchet
 
 - Durability: 200
 - Stationary
-- Loads one supported stone block, one incendiary projectile, or 9 rotten flesh
-- Empty-hand right-click before loading turns it up to 10 degrees toward the player
-- Wait for winding, optionally set shot power, then empty-hand right-click to fire
-- Rotten flesh creates a poison cloud lasting 600 ticks; the poison effect lasts 100 ticks per application
+- Loads a supported stone block, Incendiary Projectile or Stone Grapeshot, then winds
+- Empty-hand right-click before loading rotates it up to 10 degrees toward the player
+- Fires with empty-hand right-click
+
+### Hwacha
+
+- Durability: 80
+- Player- and horse-movable
+- Holds up to 70 normal and explosive Singijeons in any mixture
+- Loads every compatible rocket in the held stack until full
+- Sneak-right-click with an empty hand removes the last loaded rocket
+- Flint and steel starts a sequential volley at two-tick intervals
+- An unattended launcher settles into its parked angle
 
 ## Assault and protection
 
-### Battering ram
+### Battering Ram
 
 - Durability: 150
-- Movable by player or horse
-- Sneak-right-click to begin a swing
-- The impact damages entities and applies cumulative damage to a 3x3x3 block area in front of the ram
+- Propelled by up to two pushers or two horses
+- Sneak-right-click an unoccupied ram to start the attack
+- The impact damages entities and accumulates structural damage across the block area in front
 
 ### Mantlet
 
 - Durability: 300
-- Movable cover
-- Sneak-right-click with an empty hand to brace or unbrace it
-- Bracing prevents movement and improves protection
-- A mantlet reduces incoming damage when it lies between the source and a nearby living target; the mantlet takes wear from intercepted attacks
+- Player- and horse-movable cover
+- The operator raises the shutter with `Space` and lowers it with `Shift`
+- Its authored frame and shutter collision intercept projectiles and reduce damage to protected nearby entities
 
-### Siege tower
+### Siege Tower
 
-- Base durability: 350
-- Each completed leather layer adds 50 maximum durability, up to 450
-- Slow movable troop carrier with one driver and three interior floors
-- Carries 35 interior passengers
-- Has six rear pushing positions; crew-based movement is configurable
-- The third floor controls the adjustable bridge
-- Accepts four independently patterned banners in fixed side positions
-- Accepts two leather layers of 64 tagged leather items each; the lower layer is completed first
-- One completed leather layer makes the tower fireproof
-- See [Controls](Siegeworks-Controls#siege-tower) for floor movement, bridge operation, exits and customization
+- Base durability: 350; two completed leather layers raise it to 450
+- One driver, five pushing positions and 35 interior places
+- Can also use a four-horse draft team
+- Adjustable bridge controlled from the third floor
+- Four banner slots and two 64-item leather layers
+- Any installed leather layer extinguishes fire on the tower
 
-### Siege ladder
+### Siege Ladder
 
 - Durability: 90
-- Available with 1 through 4 sections
-- Waits 35 ticks after deployment, then tips until it reaches a surface or its maximum 89-degree lean
-- Living entities can walk along it; steep ladders automatically limit upward speed and prevent fall damage while supported
-- The ladder can be knocked away from a surface by damage
-- Villager Recruits can pack an unused ladder into their inventory and deploy it at another commanded position without losing its sections or durability
+- Blueprints are available for one through four sections
+- After a 35-tick deployment delay, it tips until it reaches a surface or its maximum lean
+- Living entities can walk on it; steep climbs limit upward speed and suppress fall damage while supported
+- Damage can knock a deployed ladder away from the wall
 
-Villager Recruits can use siege ladders in both directions and can board, push and unload from siege towers. See [Villager Recruits Compatibility](Siegeworks-Villager-Recruits-Compatibility).
+See [Recruits Integrations](Siegeworks-Villager-Recruits-Compatibility) for automated crews, tower transport and ladder traversal.

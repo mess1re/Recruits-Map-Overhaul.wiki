@@ -1,10 +1,8 @@
 # Data Pack Reference
 
-Siegeworks loads engine and projectile definitions from server data packs. Files with the same namespace and path override lower-priority resources after `/reload`.
+Siegeworks loads engine and projectile profiles from server data packs. Files with the same namespace and path override lower-priority resources after `/reload`.
 
 ## Engine definitions
-
-Path:
 
 ```text
 data/<namespace>/definitions/siege_engines/<engine_id>.json
@@ -14,11 +12,21 @@ Example:
 
 ```json
 {
-  "baseDamage": 44.0,
-  "projectileSpeed": 150.0,
-  "accuracyMultiplier": 1.2,
+  "baseDamage": 95.0,
+  "projectileSpeed": 155.0,
+  "accuracyMultiplier": 0.06,
+  "scattershot": {
+    "capacity": 16,
+    "minPellets": 1,
+    "maxPellets": 16,
+    "pelletsPerLoadedItemMin": 2,
+    "pelletsPerLoadedItemMax": 3,
+    "spreadDegrees": 5.5,
+    "baseDamagePerPellet": 57.5
+  },
   "damageConfig": {
     "entityDamageSources": {
+      "siegeworks:tower_crossbow_bolt_projectile": true,
       "minecraft:vindicator": true,
       "*": false
     },
@@ -32,47 +40,47 @@ Example:
       "*": false
     },
     "entityDamageMultipliers": {
-      "siegeworks:ballista_bolt_projectile": 0.45,
-      "siegeworks:arcballista_bolt_projectile": 0.45,
+      "siegeworks:tower_crossbow_bolt_projectile": 0.45,
       "*": 1.0
     }
   }
 }
 ```
 
-| Field | Default | Meaning |
+| Field | Missing-field default | Meaning |
 | --- | ---: | --- |
 | `baseDamage` | 25 | Base projectile or melee damage |
 | `projectileSpeed` | 140 | Launch speed in blocks per second |
-| `accuracyMultiplier` | 1.2 | Random spread scale; lower values are more accurate |
-| `damageConfig` | built-in defaults | Sources allowed to damage the engine |
+| `accuracyMultiplier` | 1.2 | Random-spread scale; lower is more accurate |
+| `scattershot` | built-in generic profile | Capacity, pellet count, spread and pellet damage |
+| `damageConfig` | built-in default rules | Sources allowed to damage the machine |
 
-Damage maps first check an exact ID, then `*`. Supported damage-type keys are `projectile` and `explosion`. `entityDamageMultipliers` scales accepted direct damage by the direct entity type; it does not make a denied source valid by itself.
+Scattershot rules require positive capacity and pellet counts; maximum values cannot be below their corresponding minimum values.
 
-Movement, steering, recovery and loading durations are server config values rather than engine-definition fields. See [Server Configuration](Siegeworks-Server-Configuration).
+Damage maps check an exact ID first, then `*`. Supported damage-type keys are `projectile` and `explosion`. `entityDamageMultipliers` scales accepted direct damage but does not make a denied source valid.
+
+Built-in engine IDs are `serpentine`, `culverin`, `mons_meg`, `tower_crossbow`, `arcballista`, `mangonel`, `trebuchet`, `battering_ram`, `mantlet`, `siege_tower`, `siege_ladder` and `hwacha`.
+
+Movement and timing belong to [Server Configuration](Siegeworks-Server-Configuration), not these profiles.
 
 ## Projectile physics profiles
-
-Path:
 
 ```text
 data/<namespace>/definitions/projectile_physics/<projectile_entity_id>.json
 ```
 
-Example:
-
 ```json
 {
   "mass": 52.0,
-  "penetration": 1.08,
+  "penetration": 0.95,
   "drag": 0.0015,
   "impactFuse": false,
-  "blockCostMultiplier": 0.76,
-  "blockDamageMultiplier": 1.15,
+  "blockCostMultiplier": 1.0,
+  "blockDamageMultiplier": 1.1,
   "energyLossMultiplier": 0.56,
   "armorPiercing": 0.32,
-  "entityDamageMultiplier": 1.08,
-  "shockRadius": 4.3,
+  "entityDamageMultiplier": 1.3,
+  "shockRadius": 3.3,
   "shockDamageMultiplier": 1.0,
   "baseExplosionPower": 0.0,
   "speedExplosionScale": 0.15,
@@ -84,33 +92,31 @@ Example:
 
 | Field | Default | Meaning |
 | --- | ---: | --- |
-| `mass` | 40 | Kinetic-energy mass term |
-| `penetration` | 0.65 | Multiplier converting energy to penetration budget |
-| `drag` | 0.0015 | Fraction of velocity removed each tick |
-| `impactFuse` | false | Detonate on impact instead of kinetic continuation |
-| `blockCostMultiplier` | 1 | Multiplier on block/entity penetration cost |
-| `blockDamageMultiplier` | 1 | Multiplier on impact block damage |
+| `mass` | 40 | Kinetic-energy mass term; must be greater than zero |
+| `penetration` | 0.65 | Converts energy to penetration budget |
+| `drag` | 0.0015 | Velocity fraction removed each tick |
+| `impactFuse` | `false` | Detonate instead of kinetic continuation |
+| `blockCostMultiplier` | 1 | Scales penetration cost |
+| `blockDamageMultiplier` | 1 | Scales impact block damage |
 | `energyLossMultiplier` | 2 | Energy removed by penetration cost |
-| `armorPiercing` | 0 | Armor-compensation scale in entity damage |
-| `entityDamageMultiplier` | 1 | Base entity-damage multiplier |
-| `shockRadius` | 3 | Base radius of impact shock |
+| `armorPiercing` | 0 | Armor-compensation scale |
+| `entityDamageMultiplier` | 1 | Base entity-damage scale |
+| `shockRadius` | 3 | Base impact-shock radius |
 | `shockDamageMultiplier` | 0.75 | Shock damage scale |
 | `baseExplosionPower` | 0 | Base impact explosion power |
-| `speedExplosionScale` | 0.15 | Speed contribution to explosion power |
-| `shrapnelFragments` | 0 | Number of fragment traces |
+| `speedExplosionScale` | 0.15 | Impact-speed contribution to explosion power |
+| `shrapnelFragments` | 0 | Fragment trace count |
 | `shrapnelRadius` | 0 | Fragment reach |
 | `shrapnelDamage` | 0 | Maximum fragment damage |
 
-The filename must match the projectile entity path. For example, `data/siegeworks/definitions/projectile_physics/cannon_ball.json` configures `siegeworks:cannon_ball`.
-
-See [Projectile Physics](Siegeworks-Projectile-Physics) for formulas and interaction between fields.
+The filename must match the projectile entity path, for example `cannon_ball.json` for `siegeworks:cannon_ball`.
 
 ## Blueprints
 
-Siegeworks construction definitions are Axiomata blueprints under:
+Siegeworks construction definitions use the [Axiomata Blueprint Data](Axiomata-Blueprint-Data) format:
 
 ```text
 data/siegeworks/blueprints/*.json
 ```
 
-The full format is documented in [Axiomata Blueprint Data](Axiomata-Blueprint-Data). Drawing-table entries also require a matching [drawing outline](Axiomata-Drawing-Outlines).
+Every drawing-table entry also needs a matching [drawing outline](Axiomata-Drawing-Outlines).
