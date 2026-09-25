@@ -1,29 +1,58 @@
-# Recruits RTS Command Orders
+# Orders
 
-## Movement and formations
+## Movement
 
-A normal right-click replaces the current route. Hold `Shift` to append waypoints. The chosen Villager Recruits formation is sent with the order.
+Right-clicking terrain replaces the current route. Hold `Shift` to add waypoints instead. The route is drawn on the map.
 
-Formation options are none, line, square, triangle, horizontal circle, horizontal square, V formation, circle and movement formation. **Tight** reduces spacing by 50%. **Hold formation** keeps units at their assigned positions after forming.
+Orders only work in the commander's current dimension and while the selected squad is within the server's command radius. The target must also be inside the world border.
 
-## Facing and behaviour
+## Formations
 
-Select the face tool with `R`, then right-click the direction the formation should face.
+Available formations are line, square, triangle, hollow circle, hollow square, V, circle and movement formation. Select **None** to use normal Recruits movement.
 
-The command bar can also change:
+- **Tight** reduces formation spacing by 50%.
+- **Hold formation** keeps recruits in their assigned places after forming.
+- The face tool (`R`) turns the selected formation without moving it. It requires a formation other than **None**.
 
-- Recruits aggression state: neutral, aggressive, raid or passive;
-- fire at will / hold fire;
-- shields raised / lowered where supported.
+## Attack
+
+1. Select your recruits.
+2. Right-click another squad or map object.
+3. Choose **Attack**.
+
+Allied units and factions covered by a treaty cannot be attacked. Melee recruits pursue their assigned targets; ranged recruits stop at firing distance.
+
+## Behaviour
+
+The command bar can change the selected recruits' aggression, ranged-fire permission and shield state.
+
+| Setting | Options |
+| --- | --- |
+| Aggression | Neutral, Aggressive, Raid, Passive |
+| Ranged fire | Fire at will, Hold fire |
+| Shields | Raised, Lowered |
+
+`H` cancels the active route and halts the selection.
 
 ## Strategic fire
 
-1. Select ranged units.
-2. Press `F`.
-3. Right-drag a fire zone.
+Select bow users or the crew of a supported siege engine, enable the fire-zone tool with `F`, then right-drag a zone. Bow users receive points inside the selected shape. Nomads advance toward its center. Integrated siege engines receive the whole zone.
 
-Press `Shift` while the fire tool is active to cycle circle, oval and rectangle shapes. Right-drag an existing zone to move it; click it to select its assigned units. `Alt` + left-click an existing zone orders its units to hold fire there. `K` cancels the selected zone.
+Right-drag a zone to move it. Right-click it to select its assigned units. Use `K` or `Alt` + left-click the zone to stop fire.
 
-## Objects and Siegeworks
+## Map objects
 
-Registered map objects can expose context actions and movement orders. With Siegeworks installed, this is used for siege engines, crew work and artillery targets. Right-click an object to open the actions it currently supports.
+Other mods can place controllable objects on the map. Left-click an owned object to select it; right-click it to open the actions supplied by that mod. Objects may support movement, queued movement, halt, crew orders or actions that require a target point.
+
+Siegeworks uses this system for siege engines, crews, artillery zones and carried ladders.
+
+## Map visibility
+
+Your own recruits and objects are always visible. With scouting enabled, other players' and patrol units only appear near you or your recruits.
+
+- Normal sight range uses `sightRangeBlocks`.
+- Mounted recruits see 1.5 times farther.
+- Scouts see 2.5 times farther.
+- Other players' recruit health is hidden unless `strangerHealthVisible` is enabled.
+
+Object strips and infantry dots use Recruits diplomacy colors: green for yours, cyan for allies, yellow for neutral and red for enemies. Ranged dots are gold and cavalry dots are blue.

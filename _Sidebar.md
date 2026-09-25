@@ -28,9 +28,11 @@
 - [Data Pack Reference](Siegeworks-Data-Pack-Reference)
 - [Troubleshooting](Siegeworks-Troubleshooting)
 
-**Recruits RTS Command (optional)**
+**Recruits RTS Command**
 
 - [Overview](Recruits-RTS-Command)
 - [Controls](Recruits-RTS-Command-Controls)
 - [Orders](Recruits-RTS-Command-Orders)
 - [Server Configuration](Recruits-RTS-Command-Configuration)
+- [Developer API](Recruits-RTS-Command-Developer-API)
+- [Troubleshooting](Recruits-RTS-Command-Troubleshooting)

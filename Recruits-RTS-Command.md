@@ -1,12 +1,20 @@
 # Recruits RTS Command
 
-Requires Villager Recruits and Recruits Map Overhaul on both the client and server.
+Requires Villager Recruits on both the client and server.
 
 ## Start
 
 1. Open the Recruits tactical map.
-2. Click **RTS** to enable command mode.
-3. Select owned squads or individual recruits.
-4. Right-click terrain for a move order, or choose another tool from the command bar.
+2. Click **RTS**.
+3. Select your recruits.
+4. Right-click the map to move them.
 
-Use `F1` to show the in-map control reference. See [Controls](Recruits-RTS-Command-Controls) and [Orders](Recruits-RTS-Command-Orders).
+Press `F1` on the map to show the control list.
+
+## Documentation
+
+- [Controls](Recruits-RTS-Command-Controls)
+- [Orders](Recruits-RTS-Command-Orders)
+- [Server Configuration](Recruits-RTS-Command-Configuration)
+- [Developer API](Recruits-RTS-Command-Developer-API)
+- [Troubleshooting](Recruits-RTS-Command-Troubleshooting)

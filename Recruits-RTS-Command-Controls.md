@@ -1,35 +1,61 @@
-# Recruits RTS Command Controls
+# Controls
+
+## Map
+
+| Input | Action |
+| --- | --- |
+| **RTS** button | Enable or disable command mode |
+| Middle-drag | Pan the map |
+| `W/A/S/D` or arrow keys | Pan the map |
+| `F1` | Show or hide the control list |
 
 ## Selection
 
 | Input | Action |
 | --- | --- |
-| Click an owned squad banner | Select that cluster; repeat to expand the selection |
-| `Shift` + left-drag | Box-select owned recruits |
-| `Ctrl` while selecting | Add to the current selection |
+| Left-click your squad banner | Select that nearby cluster |
+| `Shift` + left-click a banner | Select the whole squad |
+| Double-click a banner | Expand the selection to the whole squad |
+| `Shift` + left-drag | Box-select recruits and map objects |
+| Hold `Ctrl` while selecting | Add to the current selection |
+| Hold `Alt` while selecting | Remove from the current selection |
 | `X` | Toggle individual-pick mode |
-| Left-click in pick mode | Add one recruit or controllable object |
-| Right-click in pick mode | Remove one recruit or object |
-| `Tab` / `Shift+Tab` | Cycle squads forward/backward |
-| `Esc` | Close a menu, then clear selection |
-| `Ctrl+1` … `Ctrl+9` | Store a control group |
-| `1` … `9` | Recall a control group |
-| `Shift+1` … `Shift+9` | Add a recalled group to the selection |
+| Left-click in pick mode | Add one recruit or map object |
+| Right-click in pick mode | Remove one recruit or map object |
+| Click the infantry, ranged or cavalry count | Keep only that unit type selected |
+| `Tab` / `Shift+Tab` | Select the next or previous squad |
+| `Esc` | Close the current menu, then clear selected recruits |
+| `Ctrl+1` ... `Ctrl+9` | Save a control group |
+| `1` ... `9` | Select a saved control group |
+| `Shift+1` ... `Shift+9` | Add a saved group to the selection |
 
-## Orders and tools
+Only your own recruits and objects can be selected. Right-click another squad or object to open its action menu.
+
+## Orders
 
 | Input | Action |
 | --- | --- |
-| Right-click terrain | Move selected units or controllable objects |
-| `Shift` + right-click | Append a waypoint instead of replacing the route |
-| Right-click an enemy banner | Open the attack menu |
-| `H` | Halt selected units |
-| `F` | Toggle fire-zone tool |
-| `R` | Toggle face-direction tool |
-| `X` | Toggle individual-pick tool |
-| `Q` / `E` | Previous/next formation |
+| Right-click terrain | Move the selection |
+| `Shift` + right-click terrain | Add a waypoint |
+| Right-click another squad or object | Open its action menu |
+| `H` | Halt selected recruits and supported objects |
+| `Q` / `E` | Previous or next formation |
 | `T` | Toggle tight formation spacing |
 | `G` | Toggle hold formation |
-| `K` | Cancel the selected strategic fire zone |
-| `F1` | Show/hide the control reference |
-| Middle-drag | Pan while RTS mode owns the normal mouse actions |
+| `R`, then right-click | Face the selected formation toward that point |
+
+## Fire zones
+
+| Input | Action |
+| --- | --- |
+| `F` | Toggle the fire-zone tool |
+| Right-drag | Draw a fire zone |
+| Tap `Shift` with the fire-zone tool active | Cycle circle, oval and rectangle |
+| Right-click an existing zone | Select its assigned units |
+| Right-drag an existing zone | Move it |
+| `Alt` + left-click a zone | Stop fire for that zone's units |
+| `K` | Stop strategic fire for the current selection |
+
+## Command bar
+
+The buttons at the bottom of the map control formation, fire zones, halt, cease fire, fire at will, facing, individual pick, aggression and shields. Hover a button to see its current action.

@@ -17,5 +17,7 @@
 
 ## Recruits RTS Command
 
+- [Overview](Recruits-RTS-Command)
 - [Controls](Recruits-RTS-Command-Controls)
 - [Orders](Recruits-RTS-Command-Orders)
+- [Developer API](Recruits-RTS-Command-Developer-API)
