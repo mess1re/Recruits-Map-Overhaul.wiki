@@ -5,12 +5,12 @@
 Siegeworks uses Axiomata field construction. Stages follow the explicit order in each blueprint.
 
 - The highlighted model section is the only valid hammer target.
-- The complete material kit for a stage is removed on its first accepted hit.
+- The first valid hammer hit takes all materials for that stage.
 - Later hits advance the same stage without consuming the kit again.
 - Drawing quality changes both material totals and hammer work.
 - Sneak-right-click clears partial current-stage work first, then removes completed stages and refunds their materials.
 
-See [Axiomata Field Construction](Axiomata-Field-Construction) for placement and undo rules.
+Placement and undo rules are in [Axiomata Field Construction](Axiomata-Field-Construction).
 
 ## Repair
 

@@ -24,7 +24,7 @@ Every `[engines.<id>.movement]` section contains:
 | `playerTurnDegreesPerTick` | Direct-control steering rate | 0-180 |
 | `horseTurnDegreesPerTick` | Horse-drawn steering rate | 0-180 |
 
-`[movement].geometryTerrainCollision` defaults to `true`. It uses authored model geometry when moving large machines past terrain; disabling it falls back to bounding-box movement.
+`[movement].geometryTerrainCollision` defaults to `true`. It makes moving machines collide using their model. When disabled, only the entity bounding box is used.
 
 ## Default speed and recovery
 
@@ -91,4 +91,4 @@ Disabling debris does not change trajectories, penetration, damage or block dest
 
 ## Recruits integration
 
-`[integrations.recruits].maxFireZoneRadius` defaults to `64` and accepts `1-256`. It applies only when the optional 1.20.1 Recruits integration is active.
+`[integrations.recruits].maxFireZoneRadius` defaults to `64` and accepts `1-256`. It is only used by the optional Forge Recruits integration.

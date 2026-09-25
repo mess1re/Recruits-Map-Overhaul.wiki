@@ -56,14 +56,14 @@ public BuildProgress buildProgress() {
 
 Save and load `BuildProgress` with the entity NBT. Override these hooks only where needed:
 
-| Hook | Purpose |
+| Hook | Use |
 | --- | --- |
-| `orientForPlacement(yaw)` | Apply the same authored orientation to preview and result |
+| `orientForPlacement(yaw)` | Apply the same rotation to the preview and result |
 | `onDeployed(yaw)` | Initialize the placed result |
 | `onBuildProgressChanged()` | Synchronize render or gameplay state |
 | `acceptsBlowOnStage(player, section)` | Validate which model section was hit |
 
-While `isFullyBuilt()` is false, the consuming entity should block its finished gameplay and render only completed/current construction sections.
+While `isFullyBuilt()` is false, disable normal use and render only built sections plus the current stage.
 
 ## Construction section resources
 

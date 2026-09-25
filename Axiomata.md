@@ -1,15 +1,6 @@
-# Axiomata Wiki
+# Axiomata
 
-Axiomata provides shared blueprint, staged-construction and model-collision systems for Minecraft content mods. Axiomata does not add machines of its own; content mods register the results, while mods and data packs can supply their blueprint definitions.
-
-## Supported versions
-
-| Minecraft | Loader | Java |
-| --- | --- | --- |
-| 1.20.1 | Forge | 17 |
-| 1.21.1 | NeoForge | 21 |
-
-[Architectury API](https://modrinth.com/mod/architectury-api) is required. Recipes are intended to be viewed with JEI or another recipe viewer.
+Axiomata handles blueprint drawing and construction for Siegeworks. It requires [Architectury API](https://modrinth.com/mod/architectury-api).
 
 ## Player workflow
 
@@ -19,8 +10,6 @@ Axiomata provides shared blueprint, staged-construction and model-collision syst
 4. Hold the blueprint in the off hand and the construction hammer in the main hand.
 5. Use the hammer or blueprint. Direct recipes produce an item; field recipes place an unfinished machine.
 6. Carry the requested materials and right-click the highlighted machine section with the hammer until construction is complete.
-
-See [Player Guide](Axiomata-Player-Guide) for the complete workflow.
 
 ## Documentation
 

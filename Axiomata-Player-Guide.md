@@ -9,9 +9,9 @@
 5. Hold the left mouse button and trace the black guide until the sheet is complete.
 6. Click the result frame to take the blueprint.
 
-Taking the result consumes one paper and one ink block and leaves an empty inkwell. Left-click a filled paper or ink frame to return that item before drawing begins. Once ink is on the sheet, the selected blueprint and both inputs remain locked until the sheet is completed or ruined.
+Taking the blueprint uses one paper and one ink block. Before drawing, left-click either input to take it back. Once drawing starts, the blueprint and both inputs are locked until the sheet is finished or ruined.
 
-The sheet is accepted at 99% coverage. Drawing away from the guide uses the mistake budget; exceeding it destroys the paper. A completed blueprint records its author and drawing quality.
+The sheet completes at 99% coverage. Drawing outside the guide lowers its quality; too many mistakes destroy the paper. The finished blueprint stores its author and quality.
 
 ## Drawing quality
 
@@ -32,7 +32,7 @@ Rounding is applied per ingredient total. Server minimum and maximum stage-hit s
 2. Put the construction hammer in the main hand.
 3. Use either item to open the blueprint screen.
 
-The screen lists the base materials and result.
+The screen shows the materials and result.
 
 - A direct blueprint consumes its listed materials immediately and gives the result.
 - A field blueprint shows a placement preview. Look at a valid location, then select **Start Construction**.
@@ -45,6 +45,6 @@ The blueprint is consumed when use succeeds, except in creative mode.
 2. Right-click the highlighted section with the construction hammer.
 3. Repeat after the hammer cooldown until the next stage appears.
 
-The full material kit for a stage is removed on its first accepted hit. A hit on the wrong section is rejected when the machine supplies section bounds.
+The first valid hammer hit takes all materials for the current stage. If the machine has section hitboxes, only the highlighted section counts.
 
-Sneak-right-click with the hammer to undo work. Partial current-stage work is cleared first; repeated use dismantles completed stages and refunds their materials. Using it before the first stage is built removes the unfinished machine.
+Sneak-right-click with the hammer to undo work. This first resets the current stage, then removes completed stages and returns their materials. If construction has not started, it removes the machine.

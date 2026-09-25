@@ -1,11 +1,21 @@
-# Siegeworks Documentation Hub
+# Siegeworks Wiki
 
-Temporary documentation for Siegeworks and the libraries or integrations it uses. The pages describe the current implementation rather than inherited behavior from Kingdom Sieges or StoneyCore.
+## Siegeworks
 
-| Mod | Minecraft | Purpose |
-| --- | --- | --- |
-| [Axiomata](Axiomata) | 1.20.1 Forge / 1.21.1 NeoForge | Blueprints, staged construction and model collision |
-| [Siegeworks](Siegeworks) | 1.20.1 Forge / 1.21.1 NeoForge | Siege engines, artillery and Recruits integration |
-| [Recruits RTS Command](Recruits-RTS-Command) | 1.20.1 Forge | Optional Siegeworks map-command integration |
+- [Getting Started](Siegeworks-Getting-Started)
+- [Controls](Siegeworks-Controls)
+- [Siege Engines](Siegeworks-Siege-Engines)
+- [Ammunition and Loading](Siegeworks-Ammunition-and-Loading)
+- [Construction and Maintenance](Siegeworks-Construction-and-Maintenance)
+- [Troubleshooting](Siegeworks-Troubleshooting)
 
-ScrollWright is not documented separately here. Its active blueprint and construction systems have moved to Axiomata.
+## Axiomata
+
+- [Player Guide](Axiomata-Player-Guide)
+- [Blueprint Data](Axiomata-Blueprint-Data)
+- [Developer Integration](Axiomata-Developer-Integration)
+
+## Recruits RTS Command
+
+- [Controls](Recruits-RTS-Command-Controls)
+- [Orders](Recruits-RTS-Command-Orders)

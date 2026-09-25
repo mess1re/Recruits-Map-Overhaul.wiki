@@ -1,6 +1,6 @@
 # Recruits Integrations
 
-The 1.20.1 Forge build can integrate with Villager Recruits and Recruits RTS Command. These integrations are not included in the 1.21.1 NeoForge build.
+Recruits integration is available in the Forge build. It is not included in the NeoForge build.
 
 ## Villager Recruits command screen
 
@@ -34,17 +34,17 @@ An engineer checks its inventory first, then its assigned supply container. The 
 2. Select a group containing a free siege engineer with a construction hammer.
 3. Aim at the build position and choose **Build**.
 
-One blueprint assigns one engineer and places the real machine in its unfinished Axiomata state. Materials come from the engineer inventory, then the assigned supply container.
+One blueprint assigns one engineer and starts construction. Materials are taken from the engineer first, then from the assigned supply container.
 
 **Repair**, **Dismantle** and **Cancel work** use the same material, refund and empty-machine rules as manual maintenance.
 
 ### Siege ladders
 
-Recruits automatically route across deployed ladders when an order requires a meaningful height change. Traffic is queued by direction. **Pick up ladder** assigns a free recruit to carry an unused ladder; **Place ladder** deploys it without losing its section count, durability or name.
+Recruits use deployed ladders when their target is above or below them. Traffic is queued by direction. **Pick up ladder** assigns a free recruit to carry an unused ladder; **Place ladder** keeps its section count, durability and name.
 
 ## Recruits RTS Command
 
-With Recruits RTS Command installed, nearby siege machines appear as map objects. Owned machines show durability, crew, operating state and available contextual actions.
+With Recruits RTS Command installed, nearby siege machines appear on the map. Owned machines show durability, crew, state and available actions.
 
 From the map you can:
 

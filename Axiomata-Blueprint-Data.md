@@ -46,7 +46,7 @@ The root may be an object or a one-element array. Zero-entry and multi-entry arr
 
 ## `key`
 
-Each entry names one material. Keys must be one character, but they are identifiers rather than drawing-grid symbols.
+Each entry defines one material. A key must be one character; it is only an ID and has no position on the drawing grid.
 
 ```json
 {
@@ -85,7 +85,7 @@ Without `deployment`, the blueprint directly crafts the result.
 
 `mode` is `ground` or `water` and defaults to `ground`. Water deployment requires `preview_entity`. Ground deployment may infer an entity from the result item ID, but an explicit entity ID is safer and is required when the names do not match.
 
-The current staged-construction runtime deploys entities. A deployed entity should implement `UnderConstruction`; otherwise it is placed already finished.
+Field construction places entities. Implement `UnderConstruction` on the entity; without it, the result is placed fully built.
 
 ## `construction`
 

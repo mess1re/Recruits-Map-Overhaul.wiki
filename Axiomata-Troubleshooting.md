@@ -37,12 +37,12 @@ The pen travelled too far away from the guide. Insert another sheet and trace mo
 - Right-click the unfinished entity; attacking does not build it.
 - Do not sneak unless dismantling is intended.
 - Aim at the highlighted current section.
-- Carry the complete material kit requested for that stage.
+- Carry all materials requested for that stage.
 - Wait for `hitCooldownTicks` between accepted hits.
 
 ## Stage costs do not match the definition
 
-Drawing quality changes field-construction material totals. Also verify that all `construction` stage allocations add up to each `key` count. Allocation mismatches are warnings rather than load failures.
+Drawing quality changes material costs. Also check that the `construction` stages use the full count of every `key`. Allocation mistakes are logged as warnings.
 
 ## Config changes affect the wrong world
 

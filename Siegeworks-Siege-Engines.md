@@ -70,7 +70,7 @@ Iron nuggets may be inserted in batches until the capacity is reached. Use the r
 - Durability: 300
 - Player- and horse-movable cover
 - The operator raises the shutter with `Space` and lowers it with `Shift`
-- Its authored frame and shutter collision intercept projectiles and reduce damage to protected nearby entities
+- Its frame and shutter block projectiles and protect nearby entities
 
 ### Siege Tower
 
@@ -89,4 +89,4 @@ Iron nuggets may be inserted in batches until the capacity is reached. Use the r
 - Living entities can walk on it; steep climbs limit upward speed and suppress fall damage while supported
 - Damage can knock a deployed ladder away from the wall
 
-See [Recruits Integrations](Siegeworks-Villager-Recruits-Compatibility) for automated crews, tower transport and ladder traversal.
+[Recruits Integrations](Siegeworks-Villager-Recruits-Compatibility) covers automated crews, tower passengers and ladder use.

@@ -2,7 +2,7 @@
 
 ## Placement
 
-The placement preview uses the finished entity's bounds and the player's facing.
+The preview matches the finished result's size and rotation.
 
 ### Ground
 
@@ -16,14 +16,14 @@ The placement preview uses the finished entity's bounds and the player's facing.
 - The entity bounds must be free of collision and other unfinished machines.
 - The blueprint must specify `preview_entity`.
 
-The real result entity is placed immediately in an unfinished state. Axiomata does not swap a separate construction-site entity for the result at completion.
+Starting construction places the unfinished result directly.
 
 ## Stage work
 
 Stages follow the order in the blueprint JSON.
 
-- The result decides whether a hammer hit is on the current `section`.
-- The complete current-stage material kit is consumed on the first accepted hit.
+- Only the current `section` accepts hammer hits.
+- The first valid hit takes all materials for that stage.
 - Later hits advance work without consuming the same kit again.
 - Completing a stage reveals the next section; completing the last stage marks the result finished.
 - Creative builders neither consume nor receive materials.
@@ -45,4 +45,4 @@ Sneak-right-click with the construction hammer.
 2. Otherwise the last completed stage is removed and its materials are returned.
 3. If nothing has been built, the unfinished entity is removed.
 
-Completed results are no longer handled by Axiomata's construction interaction. Maintenance or dismantling of finished content belongs to the consuming mod.
+After construction, repair and dismantling are handled by the mod that added the result.

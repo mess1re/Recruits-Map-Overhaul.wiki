@@ -1,15 +1,6 @@
 # Recruits RTS Command
 
-Recruits RTS Command adds squad selection and map-issued orders to the Recruits tactical map.
-
-## Requirements
-
-- Minecraft 1.20.1
-- Forge 47+
-- Villager Recruits 1.15.2+
-- Recruits Map Overhaul 0.1.0-beta.2+
-
-The server needs the addon for orders to execute. When only the client has it, the map still opens but RTS mode remains unavailable.
+Requires Villager Recruits and Recruits Map Overhaul on both the client and server.
 
 ## Start
 

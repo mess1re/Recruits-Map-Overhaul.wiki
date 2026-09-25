@@ -6,7 +6,7 @@
 - Aim at a block rather than empty space.
 - Use a support block with a sturdy top face.
 - Support at least 40% of the finished machine's footprint.
-- Clear entities, blocks and other unfinished machines from its actual bounds.
+- Clear blocks, entities and unfinished machines from the preview.
 
 ## A hammer hit is rejected
 
@@ -19,7 +19,7 @@ Remain within nine blocks and keep the required item in the same hand. Death, mo
 ## A machine will not move
 
 - Tower Crossbow, Trebuchet and Siege Ladder are stationary.
-- Check `playerSpeed`, `horseSpeed` and the corresponding turn settings.
+- Check the speed and turn settings for player and horse movement.
 - Draft horses must be saddled, leashed and attached at the hitch.
 - A Siege Tower needs at least two active crew by default.
 - A machine under dismantling cannot move.
@@ -42,7 +42,7 @@ Stand on the third floor and use an empty hand on the tower. Normal use toggles 
 
 ## A machine ignores damage
 
-This is expected for sources denied by its `damageConfig`. Built-in profiles accept vanilla axes, vindicators, explosions and selected Siegeworks projectiles. See [Data Pack Reference](Siegeworks-Data-Pack-Reference#engine-definitions).
+The machine's `damageConfig` controls what can hurt it. By default, axes, vindicators, explosions and some Siegeworks projectiles work. See [Data Pack Reference](Siegeworks-Data-Pack-Reference#engine-definitions).
 
 ## Config changes affect the wrong world
 
@@ -50,4 +50,4 @@ This is expected for sources denied by its `damageConfig`. Built-in profiles acc
 
 ## Recruits or RTS controls are missing
 
-These integrations are available only in the 1.20.1 Forge build. Villager Recruits supplies crews and the command-screen category; Recruits RTS Command supplies map objects, contextual actions and area-fire zones.
+Recruits integration is only included in the Forge build. Villager Recruits adds crews and siege commands; Recruits RTS Command adds map controls and fire zones.
